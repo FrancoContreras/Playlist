@@ -31,7 +31,7 @@ public class Playlist {
     }
 
     public Cancion reproducirSiguiente(){
-        if(cantidadCanciones == 0){
+        if(estaVacia()){
             throw new PlaylistVaciaException("No se puede reproducir una playlist vacia");
         }
         Cancion cancion = primerNodo.getCancion();
