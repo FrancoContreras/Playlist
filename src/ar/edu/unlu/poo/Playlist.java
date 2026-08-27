@@ -27,7 +27,7 @@ public class Playlist {
         }
 
         cantidadCanciones++;
-        duracionTotal = duracionTotal + nuevaCancion.getDuracion();
+        duracionTotal += nuevaCancion.getDuracion();
     }
 
     public Cancion reproducirSiguiente(){
@@ -37,7 +37,7 @@ public class Playlist {
         Cancion cancion = primerNodo.getCancion();
         primerNodo = primerNodo.getSiguiente();
         cantidadCanciones--;
-        duracionTotal = duracionTotal - cancion.getDuracion();
+        duracionTotal -= cancion.getDuracion();
         return cancion;
     }
 
