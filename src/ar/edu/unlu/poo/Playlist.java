@@ -1,7 +1,7 @@
 package ar.edu.unlu.poo;
 
 public class Playlist {
-    private NodoCancion primerNodo;
+    private NodoCancion cabeza;
     private NodoCancion ultimoNodo;
     private Integer cantidadCanciones;
     private Double duracionTotal;
@@ -17,8 +17,8 @@ public class Playlist {
         }
 
         if(cantidadCanciones == 0){
-            primerNodo = new NodoCancion(nuevaCancion);
-            ultimoNodo = primerNodo;
+            cabeza = new NodoCancion(nuevaCancion);
+            ultimoNodo = cabeza;
         }
         else{
             NodoCancion nuevoNodo = new NodoCancion(nuevaCancion);
@@ -34,8 +34,8 @@ public class Playlist {
         if(estaVacia()){
             throw new PlaylistVaciaException("No se puede reproducir una playlist vacia");
         }
-        Cancion cancion = primerNodo.getCancion();
-        primerNodo = primerNodo.getSiguiente();
+        Cancion cancion = cabeza.getCancion();
+        cabeza = cabeza.getSiguiente();
         cantidadCanciones--;
         duracionTotal -= cancion.getDuracion();
         return cancion;
