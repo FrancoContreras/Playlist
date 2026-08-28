@@ -42,7 +42,7 @@ public class Playlist {
     }
 
     public Boolean estaVacia(){
-        return cantidadCanciones == 0;
+        return cabeza == null;
     }
 
     public Double getDuracionTotal() {
