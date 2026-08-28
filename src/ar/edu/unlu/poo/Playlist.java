@@ -2,7 +2,6 @@ package ar.edu.unlu.poo;
 
 public class Playlist {
     private NodoCancion cabeza;
-    private NodoCancion ultimoNodo;
     private Integer cantidadCanciones;
     private Double duracionTotal;
 
@@ -16,16 +15,17 @@ public class Playlist {
             throw new IllegalArgumentException("No se pueden agregar canciones nulas");
         }
 
+        NodoCancion nuevoNodo = new NodoCancion(nuevaCancion);
         if(cantidadCanciones == 0){
-            cabeza = new NodoCancion(nuevaCancion);
-            ultimoNodo = cabeza;
+            cabeza = nuevoNodo;
         }
         else{
-            NodoCancion nuevoNodo = new NodoCancion(nuevaCancion);
-            ultimoNodo.setSiguiente(nuevoNodo);
-            ultimoNodo = nuevoNodo;
+            NodoCancion actual = this.cabeza;
+            while (actual.getSiguiente() != null) {
+                actual = actual.getSiguiente();
+            }
+            actual.setSiguiente(nuevoNodo);
         }
-
         cantidadCanciones++;
         duracionTotal += nuevaCancion.getDuracion();
     }
