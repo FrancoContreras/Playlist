@@ -2,11 +2,9 @@ package ar.edu.unlu.poo;
 
 public class Playlist {
     private NodoCancion cabeza;
-    private Integer cantidadCanciones;
     private Double duracionTotal;
 
     public Playlist() {
-        cantidadCanciones = 0;
         duracionTotal = 0.0;
     }
 
@@ -16,7 +14,7 @@ public class Playlist {
         }
 
         NodoCancion nuevoNodo = new NodoCancion(nuevaCancion);
-        if(cantidadCanciones == 0){
+        if(estaVacia()){
             cabeza = nuevoNodo;
         }
         else{
@@ -26,7 +24,6 @@ public class Playlist {
             }
             actual.setSiguiente(nuevoNodo);
         }
-        cantidadCanciones++;
         duracionTotal += nuevaCancion.getDuracion();
     }
 
@@ -36,7 +33,6 @@ public class Playlist {
         }
         Cancion cancion = cabeza.getCancion();
         cabeza = cabeza.getSiguiente();
-        cantidadCanciones--;
         duracionTotal -= cancion.getDuracion();
         return cancion;
     }
@@ -50,6 +46,15 @@ public class Playlist {
     }
 
     public Integer getCantidadCanciones(){
-        return cantidadCanciones;
+        if (estaVacia()) {
+            return 0;
+        }
+        Integer cantidadDeCanciones = 1;
+        NodoCancion actual = this.cabeza;
+        while (actual.getSiguiente() != null) {
+            actual = actual.getSiguiente();
+            cantidadDeCanciones++;
+        }
+        return cantidadDeCanciones;
     }
 }
