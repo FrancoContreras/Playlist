@@ -1,13 +1,10 @@
 package ar.edu.unlu.poo;
 
 public class Playlist {
-    private NodoCancion primerNodo;
-    private NodoCancion ultimoNodo;
-    private Integer cantidadCanciones;
+    private NodoCancion cabeza;
     private Double duracionTotal;
 
     public Playlist() {
-        cantidadCanciones = 0;
         duracionTotal = 0.0;
     }
 
@@ -16,33 +13,32 @@ public class Playlist {
             throw new IllegalArgumentException("No se pueden agregar canciones nulas");
         }
 
-        if(cantidadCanciones == 0){
-            primerNodo = new NodoCancion(nuevaCancion);
-            ultimoNodo = primerNodo;
+        NodoCancion nuevoNodo = new NodoCancion(nuevaCancion);
+        if(estaVacia()){
+            cabeza = nuevoNodo;
         }
         else{
-            NodoCancion nuevoNodo = new NodoCancion(nuevaCancion);
-            ultimoNodo.setSiguiente(nuevoNodo);
-            ultimoNodo = nuevoNodo;
+            NodoCancion actual = this.cabeza;
+            while (actual.getSiguiente() != null) {
+                actual = actual.getSiguiente();
+            }
+            actual.setSiguiente(nuevoNodo);
         }
-
-        cantidadCanciones++;
-        duracionTotal = duracionTotal + nuevaCancion.getDuracion();
+        duracionTotal += nuevaCancion.getDuracion();
     }
 
     public Cancion reproducirSiguiente(){
-        if(cantidadCanciones == 0){
+        if(estaVacia()){
             throw new PlaylistVaciaException("No se puede reproducir una playlist vacia");
         }
-        Cancion cancion = primerNodo.getCancion();
-        primerNodo = primerNodo.getSiguiente();
-        cantidadCanciones--;
-        duracionTotal = duracionTotal - cancion.getDuracion();
+        Cancion cancion = cabeza.getCancion();
+        cabeza = cabeza.getSiguiente();
+        duracionTotal -= cancion.getDuracion();
         return cancion;
     }
 
     public Boolean estaVacia(){
-        return cantidadCanciones == 0;
+        return cabeza == null;
     }
 
     public Double getDuracionTotal() {
@@ -50,6 +46,15 @@ public class Playlist {
     }
 
     public Integer getCantidadCanciones(){
-        return cantidadCanciones;
+        if (estaVacia()) {
+            return 0;
+        }
+        Integer cantidadDeCanciones = 1;
+        NodoCancion actual = this.cabeza;
+        while (actual.getSiguiente() != null) {
+            actual = actual.getSiguiente();
+            cantidadDeCanciones++;
+        }
+        return cantidadDeCanciones;
     }
 }
